@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Telecomunicaciones | Modelos y Estándares de Protocolos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;
+    background: linear-gradient(135deg, #4b0082, #8a2be2);
+    color: #f0f0f0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+}
+
+                        .cloud-services-container {
+                max-width: 1000px;
+                margin: 35px auto 15px auto;
+                font-family: 'Segoe UI', sans-serif;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            .service-card {
+                background: #ffffff;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                display: flex;
+                flex-direction: column;
+                border: 2px solid transparent;
+                transition: transform 0.2s ease;
+            }
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+            
+            /* Colores de bordes según la infografía */
+            .border-saas { border-color: #2185d0; }
+            .border-paas { border-color: #21ba45; }
+            .border-iaas { border-color: #db2828; }
+
+            .service-header {
+                padding: 16px;
+                color: white;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2px;
+            }
+            .service-header h3 {
+                margin: 0 !important;
+                padding: 0 !important;
+                font-size: 26px !important;
+                font-weight: 800 !important;
+                color: #ffffff !important;
+                border: none !important;
+            }
+            .service-header span {
+                font-size: 13px;
+                font-weight: 600;
+                opacity: 0.9;
+                letter-spacing: 0.3px;
+            }
+            
+            .bg-saas { background-color: #2185d0; }
+            .bg-paas { background-color: #21ba45; }
+            .bg-iaas { background-color: #db2828; }
+
+            .service-content {
+                background-color: #ffffff;
+                padding: 25px 20px;
+                flex-grow: 1;
+            }
+            .service-list {
+                list-style: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .service-list li {
+                color: #2d3748 !important; /* Texto oscuro para el fondo blanco */
+                font-size: 14.5px;
+                font-weight: 500;
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                margin: 0 !important;
+                line-height: 1.4;
+            }
+            .service-list li::before {
+                content: "•";
+                font-weight: bold;
+                font-size: 16px;
+                line-height: 1;
+            }
+            .border-saas .service-list li::before { color: #2185d0; }
+            .border-paas .service-list li::before { color: #21ba45; }
+            .border-iaas .service-list li::before { color: #db2828; }
+
+            /* Barra de Abstracción Inferior */
+            .abstraction-bar {
+                max-width: 1000px;
+                margin: 25px auto 10px auto;
+                text-align: center;
+                font-size: 15px;
+                font-weight: 600;
+                color: #cbd5e1;
+                padding: 12px;
+                background: rgba(255, 255, 255, 0.04);
+                border-radius: 6px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                letter-spacing: 0.5px;
+            }
+
+            @media (max-width: 768px) {
+                .cloud-services-container {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+                .abstraction-bar {
+                    font-size: 12px;
+                }
+            }
+
+            .tcp-container {
+                max-width: 850px;
+                margin: 35px auto;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            .tcp-headers {
+                display: grid;
+                grid-template-columns: 1fr 60px 1fr;
+                text-align: center;
+                font-weight: bold;
+                font-size: 18px;
+                color: #ffdf8c;
+                margin-bottom: 12px;
+                letter-spacing: 0.5px;
+            }
+            .tcp-grid {
+                display: grid;
+                grid-template-columns: 1fr 60px 1fr;
+                gap: 10px 0;
+                align-items: stretch;
+            }
+            .tcp-block {
+                color: white;
+                padding: 15px 20px;
+                border-radius: 4px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+                transition: transform 0.2s, filter 0.2s;
+            }
+            .tcp-block:hover {
+                transform: scale(1.01);
+                filter: brightness(1.1);
+            }
+            .tcp-title {
+                font-size: 19px;
+                font-weight: 800;
+            }
+            .tcp-sub {
+                font-size: 13px;
+                opacity: 0.9;
+                margin-top: 3px;
+                font-weight: 500;
+            }
+            .tcp-arrow-col {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                align-items: center;
+                color: rgba(255, 255, 255, 0.6);
+                font-weight: bold;
+                font-size: 20px;
+            }
+            .osi-subgrid {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .osi-mini-block {
+                padding: 10px 15px;
+                border-radius: 4px;
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+                text-align: center;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            @media (max-width: 650px) {
+                .tcp-headers { font-size: 14px; }
+                .tcp-title { font-size: 15px; }
+                .tcp-sub { font-size: 11px; }
+                .osi-mini-block { font-size: 11px; padding: 6px; }
+                .tcp-arrow-col { font-size: 14px; }
+            }
+                                   .osi-container {
+                max-width: 850px;
+                margin: 35px auto;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .osi-layer {
+                display: flex;
+                align-items: stretch;
+                position: relative;
+                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+                border-radius: 4px;
+                overflow: hidden;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .osi-layer:hover {
+                transform: scale(1.01);
+                box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+            }
+            
+            /* Conector lateral de flecha bidireccional (Simulado limpiamente con CSS) */
+            .osi-arrow {
+                width: 30px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                color: #a0aec0;
+                font-size: 14px;
+                font-weight: bold;
+                user-select: none;
+            }
+
+            /* Bloque de Contenido de la Capa */
+            .osi-body {
+                flex-grow: 1;
+                padding: 14px 24px;
+                color: #ffffff;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+            .osi-title {
+                font-size: 17px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+            .osi-protocols {
+                font-size: 12.5px;
+                font-weight: 600;
+                opacity: 0.85;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            /* Paleta de colores exacta de la imagen conceptual */
+            .layer-7 { background-color: #2185d0; } /* Azul */
+            .layer-6 { background-color: #43a047; } /* Verde */
+            .layer-5 { background-color: #ff9800; } /* Naranja */
+            .layer-4 { background-color: #e53935; } /* Rojo */
+            .layer-3 { background-color: #8e24aa; } /* Morado */
+            .layer-2 { background-color: #00897b; } /* Esmeralda / Teal */
+            .layer-1 { background-color: #546e7a; } /* Gris azulado */
+
+            /* Estilo para el pie de figura */
+            .osi-caption {
+                text-align: center;
+                font-style: italic;
+                font-size: 13.5px;
+                color: #94a3b8;
+                margin-top: 15px;
+            }
+
+            @media (max-width: 600px) {
+                .osi-arrow {
+                    width: 15px;
+                    font-size: 11px;
+                }
+                .osi-body {
+                    padding: 10px 15px;
+                }
+                .osi-title {
+                    font-size: 15px;
+                }
+                .osi-protocols {
+                    font-size: 11px;
+                }
+            }
+
+
+cloud-container {
+                max-width: 950px;
+                margin: 35px auto;
+                font-family: 'Segoe UI', sans-serif;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            .cloud-card {
+                background: rgba(15, 12, 30, 0.75);
+                border: 1px solid rgba(138, 43, 226, 0.4);
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+                display: flex;
+                flex-direction: column;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .cloud-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 24px rgba(138, 43, 226, 0.3);
+            }
+            .cloud-header {
+                padding: 20px;
+                text-align: center;
+                color: white;
+                font-weight: 800;
+                font-size: 22px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                box-shadow: inset 0 -15px 20px -10px rgba(0,0,0,0.3);
+            }
+            /* Asignación de colores basada en el esquema visual clásico de nube */
+            .header-saas { background: linear-gradient(135deg, #ef4444, #b91c1c); } /* Rojo */
+            .header-paas { background: linear-gradient(135deg, #3b82f6, #1d4ed8); } /* Azul */
+            .header-iaas { background: linear-gradient(135deg, #22c55e, #15803d); } /* Verde */
+
+            .cloud-content {
+                padding: 22px;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .cloud-desc {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #e2e8f0;
+                text-align: justify;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                padding-bottom: 12px;
+            }
+            .cloud-list-title {
+                font-size: 13px;
+                font-weight: bold;
+                text-transform: uppercase;
+                color: #ffdf8c;
+                letter-spacing: 0.5px;
+            }
+            .cloud-list {
+                list-style: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .cloud-list li {
+                font-size: 13.5px;
+                color: #cbd5e1;
+                padding: 6px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.04);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .cloud-list li::before {
+                content: "•";
+                color: #b87cff;
+                font-weight: bold;
+                font-size: 16px;
+            }
+            .cloud-list li:last-child {
+                border-bottom: none;
+            }
+            @media (max-width: 800px) {
+                .cloud-container {
+                    grid-template-columns: 1fr;
+                    gap: 25px;
+                }
+                .cloud-card:hover {
+                    transform: scale(1.02);
+                }
+            }
+
+/* BOTÓN ☰ */
+.toggle-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 1001;
+    background: rgba(0,0,0,0.65);
+    padding: 4px 18px;
+    border-radius: 40px;
+    transition: 0.25s;
+    backdrop-filter: blur(4px);
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.toggle-btn:hover {
+    background: #8a2be2;
+    transform: scale(1.02);
+}
+
+/* BANNER */
+.banner {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #2a004a, #6a1b9a);
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.pilares-container {
+                max-width: 1000px;
+                margin: 35px auto 15px auto;
+                font-family: 'Segoe UI', sans-serif;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            .pilar-card {
+                background: #ffffff;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                display: flex;
+                flex-direction: column;
+                border: 2px solid transparent;
+                transition: transform 0.2s ease;
+            }
+            .pilar-card:hover {
+                transform: translateY(-5px);
+            }
+            
+            /* Bordes y Encabezados específicos de la imagen */
+            .pilar-azul { border-color: #2563eb; }
+            .pilar-verde { border-color: #16a34a; }
+            .pilar-rojo { border-color: #dc2626; }
+
+            .pilar-header {
+                padding: 16px;
+                color: white;
+                font-weight: 700;
+                font-size: 20px;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                letter-spacing: 0.5px;
+            }
+            .bg-azul { background-color: #2563eb; }
+            .bg-verde { background-color: #16a34a; }
+            .bg-rojo { background-color: #dc2626; }
+
+            .pilar-content {
+                background-color: #ffffff;
+                padding: 25px 20px;
+                flex-grow: 1;
+            }
+            .pilar-list {
+                list-style: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+            .pilar-list li {
+                color: #1e293b !important; /* Texto oscuro para contraste en fondo blanco */
+                font-size: 15px;
+                font-weight: 500;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                margin: 0 !important;
+                line-height: 1.4;
+            }
+            .pilar-list li::before {
+                content: "•";
+                font-weight: bold;
+                font-size: 18px;
+                line-height: 1;
+            }
+            .pilar-azul .pilar-list li::before { color: #2563eb; }
+            .pilar-verde .pilar-list li::before { color: #16a34a; }
+            .pilar-rojo .pilar-list li::before { color: #dc2626; }
+
+            /* Barra de Fórmula Inferior */
+            .cloud-formula {
+                max-width: 1000px;
+                margin: 30px auto 10px auto;
+                text-align: center;
+                font-size: 16px;
+                font-weight: 700;
+                color: #ffdf8c;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 50px;
+                border: 1px dashed rgba(200, 160, 255, 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+            .formula-icon {
+                color: #3b82f6;
+                font-size: 14px;
+            }
+
+            @media (max-width: 768px) {
+                .pilares-container {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+                .cloud-formula {
+                    font-size: 13px;
+                    border-radius: 12px;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+            }
+
+.overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.overlay h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 3px #00000055;
+}
+
+.overlay p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+.tabla-cloud-container {
+                max-width: 950px;
+                margin: 30px auto;
+                font-family: Arial, sans-serif;
+                overflow-x: auto; /* Permite scroll horizontal en móviles si es necesario */
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                border-radius: 4px;
+            }
+            .tabla-cloud {
+                width: 100%;
+                border-collapse: collapse;
+                background-color: #ffffff;
+                text-align: left;
+                font-size: 14.5px;
+            }
+            .tabla-cloud th {
+                background-color: #1565c0; /* Azul fuerte institucional */
+                color: #ffffff !important;
+                font-weight: bold;
+                padding: 12px 15px;
+                border: 1px solid #dcdcdc;
+            }
+            .tabla-cloud td {
+                padding: 10px 15px;
+                color: #2d3748 !important; /* Texto oscuro para máxima legibilidad */
+                border: 1px solid #dcdcdc;
+                line-height: 1.4;
+            }
+            /* Filas alternadas (Zebra striping) en tonos azul claro tal como el documento */
+            .tabla-cloud tr:nth-child(even) {
+                background-color: #eef5fc;
+            }
+            .tabla-cloud tr:nth-child(odd) {
+                background-color: #ffffff;
+            }
+            /* Resaltado sutil al pasar el cursor */
+            .tabla-cloud tr:hover {
+                background-color: #e0eefd;
+            }
+            /* Estilo específico para la primera columna de aspectos */
+            .tabla-cloud td:first-child {
+                font-weight: bold;
+                background-color: #f8fafc;
+                color: #1e293b !important;
+                width: 20%;
+            }
+
+
+
+
+
+
+/* MENU - SCROLL + DISEÑO */
+.menu {
+    width: 290px;
+    position: fixed;
+    top: 0;
+    left: -310px;
+    height: 100vh;
+    background: #0a0a1f;
+    backdrop-filter: blur(12px);
+    background-color: rgba(0, 0, 0, 0.92);
+    padding-top: 90px;
+    padding-bottom: 40px;
+    transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid #8a2be2;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+}
+
+.menu::-webkit-scrollbar {
+    width: 6px;
+}
+.menu::-webkit-scrollbar-track {
+    background: #1f1a2e;
+    border-radius: 8px;
+}
+.menu::-webkit-scrollbar-thumb {
+    background: #b77eff;
+    border-radius: 8px;
+}
+.menu.active {
+    left: 0;
+}
+
+.menu button {
+    width: 100%;
+    padding: 14px 22px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #f2eaff;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu button:hover {
+    background: #6a1b9a;
+    padding-left: 30px;
+    color: white;
+    letter-spacing: 0.3px;
+}
+/* --- ESTILO GRÁFICO MODELO OSI (Imagen 1) --- */
+.osi-grafico {
+    max-width: 800px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Espacio entre capas */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.osi-capa {
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+.osi-capa:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+.osi-flecha {
+    font-size: 24px;
+    margin-right: 25px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+}
+
+.osi-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.osi-nombre {
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.osi-protocolos {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Colores de la Imagen 1 */
+.capa-7 { background-color: #3b82f6; } /* Azul */
+.capa-6 { background-color: #22c55e; } /* Verde */
+.capa-5 { background-color: #f59e0b; } /* Naranja/Amarillo */
+.capa-4 { background-color: #ef4444; } /* Rojo */
+.capa-3 { background-color: #a855f7; } /* Morado */
+.capa-2 { background-color: #2dd4bf; } /* Turquesa */
+.capa-1 { background-color: #4b5563; } /* Gris oscuro */
+
+@media (max-width: 600px) {
+    .osi-nombre { font-size: 16px; }
+    .osi-protocolos { font-size: 12px; }
+    .osi-capa { padding: 10px 15px; }
+}
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    padding: 28px 24px 60px 24px;
+    transition: margin-left 0.35s ease;
+    max-width: 1350px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+}
+
+.contenido.shift {
+    margin-left: 290px;
+}
+
+/* SECCIONES */
+.seccion {
+    display: none;
+    background: rgba(10, 10, 30, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 28px 30px;
+    border-radius: 28px;
+    margin-bottom: 30px;
+    animation: fadeSlide 0.5s ease;
+    text-align: justify;
+    border: 1px solid rgba(200, 160, 255, 0.25);
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+}
+
+.activo {
+    display: block;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    color: #ffdf8c;
+    margin-bottom: 22px;
+    border-left: 5px solid #b87cff;
+    padding-left: 18px;
+    font-size: 1.7rem;
+}
+
+h3 {
+    color: #dfc2ff;
+    margin: 20px 0 12px 0;
+    font-size: 1.35rem;
+}
+
+.resaltar, .resaltar2 {
+    color: #ffdd77;
+    font-weight: bold;
+}
+
+.resal {
+    color: #cfcdff;
+    font-weight: 600;
+}
+
+/* IMÁGENES */
+.seccion img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin: 16px 0;
+    transition: 0.25s;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    background: #ffffff0c;
+}
+
+.seccion img:hover {
+    transform: scale(1.01);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+}
+
+.img-der {
+    float: right;
+    width: 280px;
+    margin: 0 0 18px 25px;
+    border-radius: 18px;
+}
+
+.img-izq {
+    float: left;
+    width: 280px;
+    margin: 0 25px 18px 0;
+}
+
+.img-centro {
+    display: block;
+    margin: 22px auto;
+    width: 320px;
+}
+
+/* TABLA ESTILOS */
+.tabla-contenedor {
+    overflow-x: auto;
+    margin: 30px 0;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.3);
+}
+.tabla-seguridad {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 14px;
+}
+.tabla-seguridad th, .tabla-seguridad td {
+    padding: 12px 14px;
+    border: 1px solid #9b6dff;
+    text-align: left;
+}
+.tabla-seguridad th {
+    background: #5e2a9e;
+    color: white;
+    font-weight: 600;
+}
+.tabla-seguridad tr:hover {
+    background: rgba(138,43,226,0.35);
+}
+
+ul, ol {
+    margin: 15px 0 15px 30px;
+    line-height: 1.65;
+}
+li {
+    margin: 8px 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 780px) {
+    .contenido {
+        padding: 18px;
+    }
+    .contenido.shift {
+        margin-left: 0;
+    }
+    .img-der, .img-izq, .img-centro {
+        float: none;
+        display: block;
+        margin: 18px auto;
+        width: 95%;
+    }
+    .menu {
+        width: 270px;
+    }
+    .overlay h1 {
+        font-size: 1.3rem;
+    }
+    .overlay p {
+        font-size: 0.8rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+    .seccion {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="toggle-btn" onclick="toggleMenu()">☰</div>
+
+<header class="banner">
+    <div class="overlay">
+        <h1>📡 Modelos y Estándares de Protocolos</h1>
+        <p>Telecomunicaciones · Ciberseguridad en Capa Física</p>
+    </div>
+</header>
+
+<div class="menu" id="menu">
+    <button onclick="mostrar('s1')">📖 Introducción</button>
+    <button onclick="mostrar('s2')">📡 1. Técnicas de modulación analógica</button>
+    <button onclick="mostrar('s3')">💻 2. Técnicas de modulación digital</button>
+    <button onclick="mostrar('s4')">🔄 3. Conversión analógico-digital</button>
+    <button onclick="mostrar('s5')">📊 4. Códigos de línea</button>
+    <button onclick="mostrar('s6')">📞 5. Módem, estándares y protocolos</button>
+    <button onclick="mostrar('s7')">🏁 Conclusión</button>
+    <button onclick="mostrar('s8')">🌐 I. MODELO OSI</button>
+    <button onclick="mostrar('s9')">🔌 II. PROTOCOLO TCP/IP</button>
+    <button onclick="mostrar('s10')">☁️ III. LOS TRES PILARES</button>
+    <button onclick="mostrar('s11')">📄 IV. ANÁLISIS DE ARTÍCULOS</button>
+</div>
+
+<div class="contenido" id="contenido">
+
+    <div id="s1" class="seccion activo">
+        <h2>Introducción</h2>
+        <p>Las técnicas de modulación constituyen el pilar físico sobre el que se sustentan las comunicaciones modernas.
+ Desde las primeras transmisiones de radio en amplitud modulada hasta las redes inalámbricas de séptima generación, 
+la evolución de estos métodos ha ido acompañada de una creciente preocupación por la confidencialidad,
+ integridad y disponibilidad de la información. 
+<br>
+<br>
+La ciberseguridad ya no opera únicamente en capas superiores de protocolos de red; hoy se extiende hasta la capa física, donde la forma misma de la señal puede ser blindada, monitoreada o atacada.
+<br>
+<br>
+Este documento examina la intersección entre la ciberseguridad y las principales técnicas de modulación analógica y digital, la conversión analógico-digital, los códigos de línea, así como los estándares de módem y protocolos.
+<br>
+<br>
+En cada apartado se analizan las vulnerabilidades inherentes, los mecanismos de protección disponibles y las tendencias actuales que buscan garantizar la seguridad desde el primer nivel de la cadena de comunicación.
+<br>
+<br>
+</p>
+<img src="gh.jfif" class="img-der" alt="esquema comunicación" onerror="this.style.display='none'">
+<img src="pp.jfif" class="img-izq" alt="redes telecom" onerror="this.style.display='none'">
+<img src="ww.jfif" class="img-centro" alt="infraestructura" onerror="this.style.display='none'">
+<div style="clear:both"></div>
+<br>
+<h2>Referencias</h2>
+<p>Nota: Las imágenes ilustrativas representan conceptos de modulación y arquitectura de red.</p>
+    </div>
+
+    <div id="s2" class="seccion">
+        <h2>Técnicas de modulación analógica</h2>
+        <p>La modulación analógica altera una o más propiedades de una señal portadora —amplitud, frecuencia o fase— para transportar información.
+ Aunque históricamente se asocia con broadcast y telecomunicaciones tradicionales, 
+su estudio resulta relevante para la ciberseguridad porque las señales analógicas carecen de mecanismos nativos de cifrado o autenticación, 
+lo que las hace susceptibles a interceptación, spoofing y jamming.
+<br>
+<br>
+<img src="tt.jfif" class="img-centro" alt="modulación analógica" onerror="this.style.display='none'">
+<br>
+<h2>1.1 Modulación en amplitud (AM)</h2>
+En AM, la amplitud de la portadora varía proporcionalmente a la señal de mensaje. Su simplicidad de demodulación la convierte en un objetivo atractivo para ataques pasivos: 
+un receptor no autorizado puede recuperar la información con equipo mínimo. 
+Desde una perspectiva de ciberseguridad, las transmisiones AM presentan tres riesgos principales:
+<br>
+<br>
+<span class="resaltar">Interceptación pasiva: </span> la envolvente de la señal transporta la información en claro, por lo que escuchas no autorizadas no requieren descifrar contenido.
+<br>
+<br>
+<img src="hh.jfif" class="img-centro" alt="interceptación AM" onerror="this.style.display='none'">
+<span class="resaltar">Ataques de interferencia (jamming):  </span>un emisor malicioso puede inyectar ruido de alta potencia en la banda objetivo, degradando la relación señal-ruido y bloqueando la comunicación legítima.
+<br>
+<br>
+<img src="vv.jfif" class="img-centro" alt="jamming" onerror="this.style.display='none'">
+<span class="resaltar">Falsificación de señales (spoofing):  </span>al no existir autenticación de origen en la portadora, un atacante puede generar una señal AM falsa que suplante la emisora original.
+<br>
+<br>
+<img src="fak.jfif" class="img-centro" alt="spoofing" onerror="this.style.display='none'">
+Las contramedidas incluyen el uso de saltos de frecuencia (FHSS), el empleo de bandas controladas y la migración hacia esquemas digitales que incorporen cifrado y codificación de canal. Aun así, AM persiste en comunicaciones 
+aeronáuticas y de emergencia, donde la interoperabilidad y la simplicidad superan momentáneamente los requerimientos de seguridad.
+<br>
+<br>
+<h2>1.2 Modulación en frecuencia (FM)</h2>
+La modulación en frecuencia varía la frecuencia instantánea de la portadora manteniendo la amplitud constante. FM ofrece mayor inmunidad al ruido que AM, lo que históricamente se interpretó como una ventaja de seguridad. Sin embargo,
+ esta resistencia al ruido no equivale a resistencia a ataques deliberados.
+<br>
+Un atacante puede emplear un ataque de capture effect : al transmitir una señal FM de mayor potencia en la misma frecuencia, el receptor bloquea la señal legítima y decodifica la señal del atacante. Este fenómeno ha sido explotado en radioafición y en incidentes de secuestro de señales de emergencia. 
+Además, el análisis espectral de una transmisión FM permite inferir patrones de tráfico incluso sin descifrar la voz o el dato modulado.
+<br>
+Para mitigar estas amenazas, los sistemas críticos han migrado hacia modulaciones digitales con autenticación de capa física y cifrado end-to-end, mientras que la FM analógica queda relegada a aplicaciones de broadcast de dominio público donde la confidencialidad no es prioritaria.
+</p>
+    </div>
+
+    <div id="s3" class="seccion">
+        <h2>Técnicas de modulación digital</h2>
+        <p>La modulación digital codifica información binaria en variaciones discretas de amplitud, frecuencia o fase. 
+Estas técnicas no solo mejoran la eficiencia espectral, 
+sino que permiten integrar mecanismos de cifrado, autenticación 
+y detección de intrusiones directamente en la forma de onda.
+<br>
+<h2>2.1 ASK, FSK y PSK</h2>
+La modulación por desplazamiento de amplitud (ASK) representa bits mediante niveles de amplitud distintos.
+ Su principal debilidad de seguridad radica en que la detección de un "1" o "0" depende de umbrales de amplitud fácilmente 
+manipulables mediante ataques de baja potencia o ruido dirigido. En aplicaciones de control remoto y RFID, donde ASK es prevalente, 
+los ataques de repetición (replay) y el clonado de señales representan riesgos significativos si no se acompañan de protocolos criptográficos superiores.
+<br>
+La modulación por desplazamiento de frecuencia (FSK) emplea frecuencias discretas para cada símbolo. Aunque más robusta ante interferencias de amplitud, 
+sigue siendo vulnerable a ataques de inyección de señal y análisis de tráfico. Los sistemas que dependen exclusivamente de FSK sin autenticación —como algunos módems de radio antiguos—
+ pueden ser suplantados si el atacante replica la secuencia de tonos.
+<br>
+La modulación por desplazamiento de fase (PSK), en particular las variantes diferenciales (DPSK), presenta una ventaja inherente: la información reside en los cambios de fase, no en valores absolutos,
+ lo que dificulta la interpretación por receptores que no conocen la referencia de fase. No obstante, PSK sin codificación de canal es vulnerable a ataques de manipulación de fase que induzcan errores de decisión en el receptor.
+<br>
+<h2>2.2 QAM: la modulación de alta densidad y su seguridad</h2>
+La modulación de amplitud en cuadratura (QAM) combina variaciones de amplitud y fase en dos portadoras ortogonales desfasadas 90°, permitiendo representar múltiples bits por símbolo. Desde 16-QAM hasta 256-QAM, esta técnica ha sido la base de Wi-Fi, 
+cablemódems, LTE y 5G. La evolución reciente ha llevado a esquemas de orden extremadamente alto: 1024-QAM en Wi-Fi 6 y, de manera progresiva, 4096-QAM (4K-QAM) en Wi-Fi 7 (802.11be).
+<br>
+Con 4096-QAM, cada símbolo transporta 12 bits, lo que incrementa la eficiencia espectral en un 20 % respecto a 1024-QAM. Sin embargo, esta densidad de constelación introduce un vector de ataque único: los puntos de la constelación están tan próximos entre 
+sí que pequeñas perturbaciones inducidas intencionalmente —constellation jamming— pueden desplazar un símbolo hacia una región de decisión incorrecta, provocando errores sin necesidad de una interferencia de alta potencia.
+<br>
+La ciberseguridad física de QAM ha evolucionado más allá de la mera protección criptográfica de la carga útil. Una de las innovaciones más significativas es el watermarking de constelaciones (constellation warping), propuesto recientemente como mecanismo de
+ autenticación en capa física. Esta técnica introduce distorsiones sutiles y secretas en la posición de los puntos de la constelación QAM, gobernadas por una clave compartida. El receptor legítimo conoce el patrón de warping y puede verificar la autenticidad de la transmisión; 
+un atacante que intente suplantar la señal no podrá replicar la marca de agua sin conocer la clave.
+<br>
+Los resultados experimentales muestran que este esquema alcanza tasas de detección superiores al 90 % en relaciones señal-ruido moderadas, con falsas alarmas inferiores al 1%, y ofrece resistencia robusta contra ataques de repetición (replay) gracias a patrones de warping variantes en el tiempo. 
+Esto convierte a QAM no solo en un vehículo de alta capacidad, sino en un elemento activo de la seguridad física:
+ la propia constelación se convierte en un canal de autenticación.
+<br>
+Adicionalmente, la identificación automática de modulación (AMC) basada en aprendizaje profundo se utiliza tanto para optimización de espectro como para detección de intrusos: un receptor puede clasificar si una señal QAM proviene de un transmisor autorizado o de un dispositivo no registrado, 
+sirviendo como primera línea de defensa en redes cognitivas y 6G.
+</p>
+    </div>
+
+    <div id="s4" class="seccion">
+        <h2>Conversión analógico-digital</h2>
+        <p>El proceso de digitalización —muestreo, cuantización y codificación— transforma señales analógicas en flujos de bits susceptibles de ser procesados, almacenados y cifrados. Cada etapa introduce consideraciones de seguridad que van más allá de la simple pérdida de calidad.
+
+<h2>3.1 Muestreo, cuantización y codificación</h2>
+El muestreo discretiza una señal continua en el dominio del tiempo. El teorema de Nyquist establece que la frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal para evitar aliasing. Desde una perspectiva de ciberseguridad, 
+el submuestreo intencional o accidental puede generar solapamiento espectral que dificulte la aplicación posterior de filtros de seguridad o que oculte componentes maliciosas inyectadas en la banda.
+<br>
+La cuantización asigna valores discretos a las muestras, estableciendo la resolución del sistema. Mayor resolución implica más bits por muestra y, por tanto, un rango dinámico más amplio. En contextos de ciberseguridad, la cuantización puede emplearse como técnica de ofuscación:
+ mediante dithering controlado (adición de ruido determinístico), es posible enmascarar señales débiles dentro del error de cuantización, creando un canal encubierto (covert channel) que solo un receptor con conocimiento del patrón de dithering puede extraer.
+<br>
+La codificación convierte los niveles cuantizados en palabras binarias. Este es el punto donde la información puede ser directamente cifrada mediante algoritmos simétricos (AES) o asimétricos (RSA, curvas elípticas). La PCM (Modulación por Impulsos Codificados) estándar no incluye cifrado, 
+pero en sistemas de voz seguros —como los empleados en comunicaciones militares o financieras— las muestras PCM se cifran antes de la modulación, garantizando confidencialidad desde el origen.
+<br>
+Un riesgo emergente en la conversión A/D es el ataque de canal lateral (side-channel attack) sobre el conversor: el consumo de potencia o las emisiones electromagnéticas del ADC pueden correlacionarse con los bits de salida, filtrando información a un observador físicamente próximo. 
+Las contramedidas incluyen enmascaramiento de potencia, diseño de circuitos diferenciales y aleatorización de tiempos de muestreo.
+</p>
+    </div>
+
+    <div id="s5" class="seccion">
+        <h2>Códigos de línea</h2>
+        <p>Los códigos de línea definen la representación eléctrica de los bits para su transmisión por medio físico. La elección del código influye en la sincronización, el consumo de ancho de banda, la inmunidad al ruido y, de manera creciente, en la capacidad de detectar alteraciones maliciosas.
+<br><br>
+<strong>Características de seguridad de códigos de línea comunes</strong>
+</p>
+<div class="tabla-contenedor">
+    <table class="tabla-seguridad">
+        <thead><tr><th>Código</th><th>Sincronización inherente</th><th>Detección de errores básica</th><th>Resistencia a DC wander</th></tr></thead>
+        <tbody>
+            <tr><td>NRZ / NRZ-L</td><td>No</td><td>No</td><td>Baja</td></tr>
+            <tr><td>RZ</td><td>Parcial</td><td>No</td><td>Moderada</td></tr>
+            <tr><td>AMI</td><td>No</td><td>Sí (violación bipolar)</td><td>Alta</td></tr>
+            <tr><td>Pseudoternaria</td><td>No</td><td>Sí</td><td>Alta</td></tr>
+            <tr><td>Manchester</td><td>Sí</td><td>Sí (violación de transición)</td><td>Alta</td></tr>
+            <tr><td>Manchester diferencial</td><td>Sí</td><td>Sí</td><td>Alta</td></tr>
+            <tr><td>B8ZS / HDB3</td><td>No</td><td>Sí (violación deliberada)</td><td>Alta</td></tr>
+        </tbody>
+    </table>
+</div>
+<p>Los códigos NRZ y NRZ-L mantienen un nivel constante durante todo el bit, lo que dificulta la recuperación de reloj en secuencias largas de unos o ceros y los hace vulnerables a ataques de inyección de error que aprovechen la ausencia de transiciones. Un atacante que modifique un bit en NRZ altera el nivel continuo de la línea, pero esta alteración puede pasar inadvertida si no hay mecanismo de verificación.
+<br><br>
+El código Manchester introduce una transición obligatoria en el centro de cada bit, codificando además el reloj en la propia señal. Ethernet 10BASE-T utiliza Manchester precisamente porque la auto-sincronización y la detección de anomalías facilitan el diagnóstico de intrusiones físicas en el medio.
+<br><br>
+Los códigos B8ZS (Bipolar 8-Zero Substitution) y HDB3 (High Density Bipolar 3) sustituyen secuencias de ceros por patrones de violación deliberada de la regla bipolar. Estas violaciones controladas sirven para mantener la sincronización, pero también actúan como marcadores de integridad: cualquier patrón no esperado en la línea puede interpretarse como una manipulación o un fallo, activando protocolos de alarma.
+<br><br>
+En resumen, los códigos de línea que incorporan redundancia estructural —transiciones forzadas, violaciones deliberadas o balance de polaridad— ofrecen una primera capa de detección de alteraciones físicas, complementando los mecanismos criptográficos de capas superiores.
+</p>
+    </div>
+
+    <div id="s6" class="seccion">
+        <h2>Módem, estándares y protocolos</h2>
+        <p>El módem (modulador-demodulador) es el dispositivo que implementa las técnicas de modulación y codificación. Su firmware, algoritmos de ecualización y protocolos de gestión definen la postura de seguridad del enlace completo.
+<br><br>
+Los estándares de comunicación inalámbrica —desde 802.11 hasta 5G NR— especifican no solo la modulación, sino también los protocolos de seguridad asociados. La evolución de WiFi ilustra esta progresión: WEP se demostró vulnerable a ataques estadísticos sobre RC4; WPA introdujo TKIP como parche temporal; WPA2 adoptó AES-CCMP, pero quedó expuesto al ataque KRACK (Key Reinstallation Attack); WPA3, introducido en 2018, emplea SAE (Simultaneous Authentication of Equals) y cifrado AES-GCMP de 192 bits, eliminando el intercambio de claves vulnerable de sus predecesores.
+<br><br>
+En el ámbito de las comunicaciones móviles, 5G introduce un modelo de seguridad más robusto que 4G, con autenticación mutua entre terminal y red, cifrado de plano de usuario basado en AES y mecanismos de resiliencia contra ataques de localización y seguimiento. La transición hacia 6G promete integrar la inteligencia artificial en la detección de anomalías de modulación, permitiendo identificar transmisores no autorizados en tiempo real.
+<br><br>
+A nivel de módem cable, el estándar DOCSIS 3.1 y la transición a DOCSIS 4.0 especifican cifrado AES de 128 bits para el tráfico descendente y ascendente, protegiendo contra escuchas en la red coaxial compartida. La gestión remota de módems mediante TR-069 ha sido históricamente un vector de ataque: credenciales por defecto y servidores ACS mal configurados han permitido el secuestro de dispositivos y la inyección de configuraciones maliciosas.
+<br><br>
+Finalmente, la seguridad del módem no puede desligarse de su cadena de suministro. Modificaciones en la capa física —troyanos de hardware en el chip de modulación, backdoors en el firmware de ecualización o claves criptográficas quemadas de forma no segura— comprometen el enlace incluso cuando los protocolos superiores son correctos. La adopción de estándares de confianza hardware (Hardware Root of Trust) y actualizaciones seguras over-the-air (OTA) son, por tanto, indispensables.
+</p>
+    </div>
+
+    <div id="s7" class="seccion">
+        <h2>Conclusión</h2>
+        <p>La ciberseguridad en telecomunicaciones no puede limitarse a firewalls, cifrado de aplicación o autenticación de usuarios. Desde la modulación analógica más básica hasta los esquemas QAM de 4096 puntos en Wi-Fi 7, cada decisión de diseño en la capa física conlleva implicaciones de seguridad. 
+Las modulaciones analógicas AM y FM carecen de mecanismos de protección inherentes, lo que las relega a nichos donde la seguridad se delega en procedimientos operativos o en su reemplazo por sistemas digitales.
+<br><br>
+Las técnicas digitales ASK, FSK, PSK y especialmente QAM permiten una integración mucho más estrecha con la ciberseguridad. El watermarking de constelaciones en QAM demuestra que la seguridad física y la eficiencia espectral no son mutuamente excluyentes; una constelación densamente poblada puede albergar, simultáneamente, información útil y marcas de autenticación secretas. La conversión analógico-digital, por su parte, es el puente donde la señal física se vuelve susceptible de cifrado robusto, aunque también expone nuevos vectores de ataque de canal lateral.
+<br><br>
+Los códigos de línea y los estándares de módem constituyen la última barrera antes del medio compartido. La elección de un código con redundancia estructural y la adopción de protocolos como WPA3 o los mecanismos de 5G son evidencia de que la industria reconoce la necesidad de una defensa en profundidad que comience en la primera milisegunda de la transmisión. En un panorama donde los ataques sofisticados apuntan a capas cada vez más bajas, la ciberseguridad debe ser un requisito de diseño, no una característica añadida posteriormente.
+</p>
+    </div>
+
+    <div id="s8" class="seccion">
+        <h2>I. MODELO OSI y su Seguridad por Capas</h2>
+
+        <p>El Modelo OSI es un marco de referencia desarrollado por la ISO que estandariza las funciones de comunicación en redes. Se divide en 7 capas...<br><br>
+
+<img src="osi.png" class="img-centro" alt="modelo osi" onerror="this.style.display='none'"><br>
+<br> <br>
+El Modelo OSI es un marco de referencia desarrollado por la ISO que estandariza las funciones de comunicación en redes. 
+    Se divide en 7 capas, cada una con responsabilidades específicas,
+    lo que facilita la interoperabilidad entre diferentes sistemas y tecnologías.
+        <br><br>
+    <div class="osi-grafico">
+        
+        <div class="osi-capa capa-7">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">7 - Aplicación</span>
+                <span class="osi-protocolos">HTTP, FTP, SMTP, DNS, HTTPS, SSH</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-6">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">6 - Presentación</span>
+                <span class="osi-protocolos">SSL/TLS, JPEG, GIF, PNG, ASCII</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-5">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">5 - Sesión</span>
+                <span class="osi-protocolos">NetBIOS, RPC, Sockets, SQL</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-4">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">4 - Transporte</span>
+                <span class="osi-protocolos">TCP, UDP, SCTP</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-3">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">3 - Red</span>
+                <span class="osi-protocolos">IP (IPv4/IPv6), ICMP, ARP, RIP</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-2">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">2 - Enlace de Datos</span>
+                <span class="osi-protocolos">Ethernet, MAC, PPP, Switch, Frame Relay</span>
+            </div>
+        </div>
+
+        <div class="osi-capa capa-1">
+            <div class="osi-flecha">↕</div>
+            <div class="osi-info">
+                <span class="osi-nombre">1 - Física</span>
+                <span class="osi-protocolos">Cables, Hubs, Bits, Voltajes, Radiofrecuencia</span>
+            </div>
+        </div>
+
+    </div>
+    <p style="margin-top: 20px;">Cada capa tiene una función específica y se comunica directamente con la capa superior e inferior, permitiendo la interoperabilidad entre diferentes sistemas y fabricantes.</p>
+
+     <br><br>  Etapa 1 — Niveles Inferiores (Capas 1-3)
+<br>
+<br>
+Capa 1 — Física
+<br>
+<br>Es la capa más baja. Se encarga de la transmisión y recepción de bits crudos (0 y 1) sobre el medio físico. Define voltajes, velocidades de transmisión, tipos de cable y conectores.
+<br>
+•	Elementos: cables coaxiales, fibra óptica, hubs, señales eléctricas/ópticas/radio.
+•	Función clave: conversión de datos digitales a señales físicas transmisibles.
+<br>
+<br>Capa 2 — Enlace de Datos
+<br>
+<br>Gestiona la transferencia de datos entre nodos directamente conectados. Detecta y corrige errores provenientes de la capa física, y controla el acceso al medio.
+<br>
+•	Protocolos: Ethernet, Wi-Fi (802.11), PPP, HDLC.
+•	Subdivisiones: LLC (Control de Enlace Lógico) y MAC (Control de Acceso al Medio).
+<br>
+<br>
+Capa 3 — Red
+<br>
+<br>
+Responsable del enrutamiento lógico de paquetes entre redes distintas. Determina la mejor ruta de origen a destino.
+<br>
+•	Protocolos: IP (IPv4, IPv6), ICMP, OSPF, BGP, ARP.
+•	Dispositivos: routers y switches de capa 3.
+<br>
+<br>
+Etapa 2 — Nivel de Transporte (Capa 4)
+<br>
+<br>
+Proporciona comunicación extremo a extremo, segmentación de datos y control de flujo. Es la frontera entre las capas orientadas a la red y las orientadas a la aplicación.
+<br>
+•	TCP (Transmission Control Protocol): orientado a conexión, garantiza entrega, control de errores y orden.
+•	UDP (User Datagram Protocol): sin conexión, rápido, sin garantías. Ideal para streaming y videollamadas.
+•	Puertos: identifica aplicaciones específicas (ej. puerto 80 = HTTP, 443 = HTTPS, 21 = FTP).
+<br>
+<br>
+Etapa 3 — Niveles Superiores (Capas 5-7)
+<br>
+<br>
+Capa 5 — Sesión
+<br>
+<br>
+Establece, gestiona y termina sesiones de comunicación entre aplicaciones. Sincroniza el diálogo y permite reanudar transferencias interrumpidas.
+<br>
+•	Protocolos: NetBIOS, RPC, PPTP, L2TP.
+<br>
+<br>
+Capa 6 — Presentación
+<br>
+<br>
+Traduce los datos entre el formato de la red y el formato de la aplicación. Gestiona cifrado, compresión y conversión de caracteres.
+<br>
+•	Formatos: JPEG, GIF, PNG, MP3, ASCII, Unicode.
+•	Cifrado: SSL/TLS actúa en esta capa para asegurar la comunicación.
+<br>
+<br>
+Capa 7 — Aplicación
+<br>
+<br>
+Es la capa más cercana al usuario. Proporciona interfaces para que las aplicaciones accedan a los servicios de red.
+•	Protocolos: HTTP/HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet, SSH. 
+<br> 
+<br>
+
+
+
+</p>
+    </div>
+
+    <div id="s9" class="seccion">
+        <h2>II. PROTOCOLO TCP/IP</h2>
+        <p>Modelo TCP/IP: Capa de Acceso a Red, Capa de Internet (IP), Capa de Transporte (TCP/UDP), Capa de Aplicación (HTTP, SMTP, DNS, SSH).<br>
+<img src="ww.jfif" class="img-centro" alt="TCP/IP" onerror="this.style.display='none'"><br>
+Protocolos principales: IPv4/IPv6, TCP, UDP, HTTP/HTTPS, FTP, DNS, etc. Es la base de Internet moderna.
+<br>
+<div class="tcp-container">
+            <div class="tcp-headers">
+                <div>TCP/IP</div>
+                <div></div>
+                <div>OSI (equivalencia)</div>
+            </div>
+
+            <div class="tcp-grid">
+                <div class="tcp-block capa-7">
+                    <span class="tcp-title">Aplicación</span>
+                    <span class="tcp-sub">HTTP, FTP, SMTP, DNS, SSH</span>
+                </div>
+                <div class="tcp-arrow-col">↔</div>
+                <div class="osi-subgrid">
+                    <div class="osi-mini-block capa-7">Aplicación</div>
+                    <div class="osi-mini-block capa-6">Presentación</div>
+                    <div class="osi-mini-block capa-5">Sesión</div>
+                </div>
+
+                <div class="tcp-block capa-4">
+                    <span class="tcp-title">Transporte</span>
+                    <span class="tcp-sub">TCP, UDP</span>
+                </div>
+                <div class="tcp-arrow-col">↔</div>
+                <div class="osi-subgrid">
+                    <div class="osi-mini-block capa-4" style="height: 100%;">Transporte</div>
+                </div>
+
+                <div class="tcp-block capa-3">
+                    <span class="tcp-title">Internet (Red)</span>
+                    <span class="tcp-sub">IP, ICMP, ARP, OSPF</span>
+                </div>
+                <div class="tcp-arrow-col">↔</div>
+                <div class="osi-subgrid">
+                    <div class="osi-mini-block capa-3" style="height: 100%;">Red</div>
+                </div>
+
+                <div class="tcp-block capa-1">
+                    <span class="tcp-title">Acceso a Red</span>
+                    <span class="tcp-sub">Ethernet, Wi-Fi, MAC</span>
+                </div>
+                <div class="tcp-arrow-col">↔</div>
+                <div class="osi-subgrid">
+                    <div class="osi-mini-block capa-2">Enlace de Datos</div>
+                    <div class="osi-mini-block capa-1">Física</div>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top: 25px;">Como se aprecia en la comparativa, la capa de <strong>Aplicación</strong> en TCP/IP absorbe completamente las funciones de las capas de Sesión y Presentación de OSI. Por otro lado, la capa de <strong>Acceso a Red</strong> unifica las responsabilidades del direccionamiento físico (MAC) y la transmisión de bits a través de la infraestructura de hardware física.</p>
+<br> 
+  Etapa 1 — Niveles Inferiores
+<br>
+<br>
+Capa de Acceso a Red (Network Access)
+<br>
+Equivale a las capas Física y Enlace de Datos del OSI. Maneja la transmisión física de datos en la red local y el acceso al medio de comunicación.
+<br>
+•	Protocolos: Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11), ARP, RARP.
+•	Tecnologías: cables UTP/STP, fibra óptica, señales inalámbricas.
+<br>
+<br>
+Capa de Internet
+<br>
+<br>
+Equivale a la capa de Red del OSI. Responsable del direccionamiento lógico y el enrutamiento de paquetes entre redes.
+•	Protocolo principal: IP (IPv4 — 32 bits; IPv6 — 128 bits).
+•	Protocolos auxiliares: ICMP (diagnóstico), OSPF, BGP (enrutamiento dinámico).
+<br>
+<br>
+Etapa 2 — Niveles Superiores
+<br>
+<br>
+Capa de Transporte
+<br>
+<br>
+Idéntica al nivel de transporte OSI. Controla la comunicación entre procesos en diferentes hosts.
+•	TCP: fiable, orientado a conexión (handshake de 3 vías). Usado en web, correo, FTP.
+•	UDP: no fiable, sin conexión, baja latencia. Usado en DNS, VoIP, streaming, juegos online.
+<br>
+<br>
+Capa de Aplicación
+<br>
+<br>
+Fusiona las capas de Aplicación, Presentación y Sesión del OSI. Es donde operan los protocolos de usuario final.
+•	HTTP/HTTPS: navegación web (puertos 80/443).
+•	SMTP/POP3/IMAP: correo electrónico.
+•	FTP/SFTP: transferencia de archivos.
+•	DNS: resolución de nombres de dominio a direcciones IP.
+•	SSH: acceso remoto seguro (puerto 22).
+<br>
+        <br><br>
+<div class="cloud-container">
+            <div class="cloud-card">
+                <div class="cloud-header header-saas">SaaS</div>
+                <div class="cloud-content">
+                    <div class="cloud-desc">
+                        <strong>Software como Servicio:</strong> El consumidor accede directamente a aplicaciones completamente funcionales y gestionadas por el proveedor a través de una interfaz web o API.
+                    </div>
+                    <div>
+                        <div class="cloud-list-title">Componentes Clave</div>
+                        <ul class="cloud-list">
+                            <li>Aplicaciones de Usuario Final</li>
+                            <li>Interfaces de Correo Web</li>
+                            <li>Sistemas CRM y ERP</li>
+                            <li>Herramientas de Colaboración</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cloud-card">
+                <div class="cloud-header header-paas">PaaS</div>
+                <div class="cloud-content">
+                    <div class="cloud-desc">
+                        <strong>Plataforma como Servicio:</strong> Proporciona un entorno optimizado de desarrollo y despliegue. El usuario gestiona las aplicaciones y sus datos, mientras que la infraestructura subyacente está automatizada.
+                    </div>
+                    <div>
+                        <div class="cloud-list-title">Componentes Clave</div>
+                        <ul class="cloud-list">
+                            <li>Sistemas Operativos integrados</li>
+                            <li>Entornos de Ejecución (Runtimes)</li>
+                            <li>Sistemas de Gestión de Base de Datos</li>
+                            <li>Herramientas de Desarrollo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cloud-card">
+                <div class="cloud-header header-iaas">IaaS</div>
+                <div class="cloud-content">
+                    <div class="cloud-desc">
+                        <strong>Infraestructura como Servicio:</strong> Ofrece los recursos físicos o virtualizados de cómputo más fundamentales. Concede control total sobre la configuración del sistema operativo, el almacenamiento y las redes virtuales.
+                    </div>
+                    <div>
+                        <div class="cloud-list-title">Componentes Clave</div>
+                        <ul class="cloud-list">
+                            <li>Servidores Virtuales (Compute)</li>
+                            <li>Bloques de Almacenamiento (Storage)</li>
+                            <li>Infraestructura de Red y Firewalls</li>
+                            <li>Balanceadores de Carga</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top: 25px;">Esta arquitectura jerárquica delimita el vector de ataque en entornos virtuales: en <strong>IaaS</strong> el usuario es responsable de asegurar el sistema operativo y parchear las vulnerabilidades del kernel, mientras que en un esquema <strong>SaaS</strong> la seguridad física, de red y de código recae completamente sobre el proveedor, limitando la responsabilidad del usuario a la gestión de accesos e identidades (IAM).</p>
+
+
+
+
+      
+    </p>
+
+  
+</div>
+
+<div id="s10" class="seccion">
+    <h2>III. LOS TRES PILARES</h2>
+    <p>La Computación en la Nube (Cloud Computing) es un paradigma que permite el acceso bajo demanda a recursos informáticos compartidos (servidores, almacenamiento, aplicaciones)
+ a través de Internet, con mínimo esfuerzo de gestión por parte del usuario.
+        <br><br>
+
+<div class="pilares-container">
+            <div class="pilar-card pilar-azul">
+                <div class="pilar-header bg-azul">
+                    <span>🌐 Internet</span>
+                </div>
+                <div class="pilar-content">
+                    <ul class="pilar-list">
+                        <li>Conectividad global</li>
+                        <li>Acceso bajo demanda</li>
+                        <li>Protocolos TCP/IP</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pilar-card pilar-verde">
+                <div class="pilar-header bg-verde">
+                    <span>🗄️ Centros de Datos Distribuidos</span>
+                </div>
+                <div class="pilar-content">
+                    <ul class="pilar-list">
+                        <li>Servidores redundantes</li>
+                        <li>Alta disponibilidad</li>
+                        <li>Escalabilidad global</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pilar-card pilar-rojo">
+                <div class="pilar-header bg-rojo">
+                    <span>⚙️ Virtualización</span>
+                </div>
+                <div class="pilar-content">
+                    <ul class="pilar-list">
+                        <li>Máquinas virtuales</li>
+                        <li>Aislamiento de recursos</li>
+                        <li>Eficiencia energética</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="cloud-formula">
+            <span class="formula-icon">▲</span> Cloud Computing = Internet + Data Centers + Virtualización
+        </div>
+
+        <br>
+        <p>Desde la perspectiva de la seguridad en redes, la interconexión de estos tres componentes genera una superficie de ataque que debe gestionarse de extremo a extremo. Mientras que <strong>Internet</strong> introduce riesgos de interceptación de tráfico controlados mediante TLS/SSL, la capa de <strong>Virtualización</strong> exige un estricto aislamiento de hipervisores para mitigar ataques de escape de máquina virtual (VM escape).</p>
+
+
+
+
+<br>
+
+Los Tres Pilares Fundamentales
+<br>
+<br>
+1. Internet
+<br>
+<br>
+La columna vertebral de la nube. Sin conectividad global no existiría Cloud Computing. Internet permite el acceso ubicuo a recursos remotos mediante protocolos estándar (TCP/IP, HTTP, HTTPS).
+<br>
+•	Acceso desde cualquier dispositivo y ubicación geográfica.
+•	Soporte de alta disponibilidad y redundancia de conectividad.
+<br>
+<br>
+2. Centros de Datos Distribuidos (Data Centers)
+<br>
+<br>
+Los proveedores de nube operan miles de servidores en múltiples regiones geográficas. Esta distribución garantiza alta disponibilidad, tolerancia a fallos y baja latencia.
+<br>
+<br>
+•	Google, AWS y Azure poseen cientos de centros de datos globales.
+•	Replicación automática de datos para recuperación ante desastres.
+<br>
+<br>
+3. Virtualización
+<br>
+<br>
+Tecnología que permite crear versiones virtuales de hardware, sistemas operativos y redes. Es el motor que hace posible la elasticidad y eficiencia de la nube.
+<br>
+•	Hipervisores (VMware, KVM, Hyper-V) permiten múltiples VMs en un servidor físico.
+•	Contenedores (Docker, Kubernetes) ofrecen virtualización más ligera y rápida.
+<br>
+<br>
+      
+                            <div class="cloud-services-container">
+            <div class="service-card border-saas">
+                <div class="service-header bg-saas">
+                    <h3>SaaS</h3>
+                    <span>Software como Servicio</span>
+                </div>
+                <div class="service-content">
+                    <ul class="service-list">
+                        <li>Gmail, Office 365</li>
+                        <li>Salesforce, Dropbox</li>
+                        <li>No instalación local</li>
+                        <li>Pago por suscripción</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card border-paas">
+                <div class="service-header bg-paas">
+                    <h3>PaaS</h3>
+                    <span>Plataforma como Servicio</span>
+                </div>
+                <div class="service-content">
+                    <ul class="service-list">
+                        <li>Google App Engine</li>
+                        <li>Azure App Service</li>
+                        <li>Entorno de desarrollo</li>
+                        <li>Sin gestión de OS</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card border-iaas">
+                <div class="service-header bg-iaas">
+                    <h3>IaaS</h3>
+                    <span>Infraestructura como Servicio</span>
+                </div>
+                <div class="service-content">
+                    <ul class="service-list">
+                        <li>AWS EC2, Azure VM</li>
+                        <li>Google Compute</li>
+                        <li>Control total del OS</li>
+                        <li>Escalabilidad dinámica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="abstraction-bar">
+            IaaS ➔ PaaS ➔ SaaS &nbsp;(mayor abstracción ➔)
+        </div>
+
+
+
+
+                    
+
+
+<br>
+<br>
+Modelos de Servicio Cloud
+<br>
+<br>
+SaaS — Software como Servicio
+<br>
+El usuario 
+accede a aplicaciones alojadas en la nube sin instalar nada localmente. El proveedor gestiona toda la infraestructura.
+<br>
+<br>
+•	Ejemplos: Gmail, Microsoft 365, Salesforce, Dropbox, Zoom.
+•	Modelo de pago: suscripción mensual/anual.
+<br>
+<br>
+PaaS — Plataforma como Servicio
+<br>
+<br>
+El proveedor ofrece un entorno de desarrollo completo en la nube. El desarrollador solo se preocupa por el código; el proveedor gestiona el OS y la infraestructura.
+•	Ejemplos: Google App Engine, Microsoft Azure App Service, Heroku.
+•	Ideal para: desarrollo ágil y despliegue de aplicaciones web.
+<br>
+<br>
+IaaS — Infraestructura como Servicio
+<br>
+<br>
+Se renta infraestructura de cómputo virtualizada (servidores, almacenamiento, redes). El cliente administra el OS y las aplicaciones.
+<br>
+<br>
+•	Ejemplos: AWS EC2, Google Compute Engine, Microsoft Azure VM.
+•	Mayor control y flexibilidad; mayor responsabilidad del cliente.
+<br>
+<br>
+Modelos de Despliegue
+<br>
+<br>
+•	Nube Pública: infraestructura compartida entre múltiples clientes (AWS, Azure, GCP).
+•	Nube Privada: infraestructura dedicada a una sola organización, mayor seguridad.
+•	Nube Híbrida: combinación de pública y privada; datos sensibles en privada, cargas variables en pública.
+•	Nube Comunitaria: compartida entre organizaciones con intereses comunes (sector salud, gobierno).
+<br>
+<br>
+Características Esenciales (NIST)
+<br>
+<br>
+•	Autoservicio bajo demanda: aprovisionamiento de recursos sin intervención humana del proveedor.
+•	Amplio acceso a la red: disponible desde cualquier dispositivo con conexión a Internet.
+•	Agrupación de recursos (Resource pooling): recursos compartidos y asignados dinámicamente.
+•	Elasticidad rápida: capacidad de escalar automáticamente según la demanda.
+•	Servicio medido: facturación basada en el consumo real (pay-as-you-go).
+<br>
+<br>
+Balanceo de Cargas
+<br>
+<br>
+En Red Tradicional
+<br>
+<br>
+Distribuye el tráfico de red entre múltiples servidores para evitar la saturación de un único nodo. Utiliza algoritmos como Round Robin, Least Connections o IP Hash.
+En la Nube
+<br>
+<br>
+Los proveedores cloud integran balanceadores de carga globales y automáticos. Detectan fallos en servidores y redirigen el tráfico en milisegundos, garantizando alta disponibilidad sin configuración manual.
+<br>
+•	Ejemplos: AWS Elastic Load Balancer, Google Cloud Load Balancing, Azure Load Balancer.
+Servicialización (XaaS)
+<br>
+<br>
+"Todo como Servicio" es el concepto que extiende el modelo Cloud a cualquier componente de TI. Se puede ver desde dos perspectivas:
+<br>
+<br>
+•	Perspectiva del proveedor: cualquier recurso tecnológico puede ofrecerse como servicio facturable (cómputo, IA, bases de datos, seguridad).
+•	Perspectiva del usuario: consumo de tecnología sin inversión en infraestructura propia, pagando solo por lo que se usa.
+<br>
+<br>
+SOA y su papel en la Arquitectura Cloud
+<br>
+<br>
+La Arquitectura Orientada a Servicios (SOA) es el fundamento conceptual de Cloud Computing. SOA propone que las funciones de software se expongan como servicios independientes, reutilizables e interoperables mediante interfaces estándar (APIs, Web Services).
+En la nube, SOA permite que los microservicios se desplieguen, actualicen y escalen de forma independiente, facilitando la agilidad empresarial y la integración entre sistemas heterogéneos.
+Cloud vs. Hosting Dedicado
+<br>
+                              <div class="tabla-cloud-container">
+            <table class="tabla-cloud">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Cloud Computing</th>
+                        <th>Hosting Dedicado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Escalabilidad</td>
+                        <td>Automática e instantánea</td>
+                        <td>Manual, requiere tiempo</td>
+                    </tr>
+                    <tr>
+                        <td>Costo inicial</td>
+                        <td>Bajo o nulo (pay-as-you-go)</td>
+                        <td>Alto (compra de hardware)</td>
+                    </tr>
+                    <tr>
+                        <td>Mantenimiento</td>
+                        <td>A cargo del proveedor</td>
+                        <td>A cargo del cliente</td>
+                    </tr>
+                    <tr>
+                        <td>Disponibilidad</td>
+                        <td>99.99% (SLAs garantizados)</td>
+                        <td>Depende del proveedor</td>
+                    </tr>
+                    <tr>
+                        <td>Control</td>
+                        <td>Limitado (depende del modelo)</td>
+                        <td>Total sobre el hardware</td>
+                    </tr>
+                    <tr>
+                        <td>Seguridad</td>
+                        <td>Compartida (cliente+proveedor)</td>
+                        <td>Exclusiva del cliente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+
+
+
+
+ 
+<br>
+Principales Anomalías en Servicios Cloud
+•	Latencia elevada: cuando la demanda supera la capacidad asignada o hay problemas de conectividad.
+•	Interrupciones de servicio (Downtime): fallos en los centros de datos del proveedor.
+•	Pérdida de datos: errores en la replicación o eliminación accidental sin respaldo.
+•	Brechas de seguridad: accesos no autorizados por configuraciones incorrectas.
+•	Bloqueo del proveedor (Vendor lock-in): dependencia excesiva de APIs propietarias.
+<br>
+<br>
+
+
+
+
+
+
+</p>
+    </div>
+
+
+<div id="s11" class="seccion">
+    <h2> IV. ANÁLISIS DE ARTÍCULOS</h2>
+    <p>
+Artículo 1: Estado Actual del Cloud Computing y Tendencias 2024-2026
+La computación en la nube ha dejado de ser una tecnología emergente para convertirse en la columna vertebral digital de empresas e instituciones. Según el informe de Gartner (2024), el gasto global en servicios de nube pública superó los 600,000 millones de dólares, con un crecimiento anual sostenido del 20%. Las grandes empresas están migrando el 80% de sus cargas de trabajo a entornos híbridos o multicloud.
+En México, el sector financiero y el gobierno federal han acelerado su adopción de nube. El Banco de México y diversas secretarías han implementado estrategias cloud-first para modernizar sus servicios. Las fuentes de financiamiento provienen principalmente de presupuesto gubernamental federal (Presupuesto de Egresos de la Federación), iniciativa privada nacional e inversión extranjera directa de proveedores como AWS, Microsoft y Google, quienes tienen acuerdos de data residency en el país.
+La necesidad de mercado más atractiva es la demanda de transformación digital por parte de las PYMEs mexicanas, que requieren soluciones accesibles sin grandes inversiones de capital. El modelo SaaS resulta especialmente atractivo para este segmento al eliminar costos de licenciamiento y mantenimiento.
+Referencias: Gartner (2024). Forecast: Public Cloud Services, Worldwide, 2022-2027. Stamford: Gartner Inc. | INEGI (2024). Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares. Ciudad de México: INEGI.
+<br>
+<br>
+Artículo 2: Virtualización y Centros de Datos como Habilitadores del Cloud
+La virtualización es reconocida unánimemente como el pilar tecnológico que hizo viable la nube. Investigaciones del MIT CSAIL (2023) demuestran que gracias a la virtualización, la eficiencia en el uso de servidores físicos pasó del 15% (en centros de datos tradicionales) al 70-80% en infraestructuras cloud modernas, reduciendo drásticamente el consumo energético y la huella de carbono.
+Los centros de datos de hiper-escala (hyperscale data centers) de Google, AWS y Microsoft consumen alrededor del 1-2% de la electricidad global. Los gobiernos de la Unión Europea y Estados Unidos han comenzado a subsidiar la transición hacia centros de datos más eficientes energéticamente, financiando investigación en refrigeración líquida y energías renovables. México, a través del CONACYT (ahora CONAHCYT), ha financiado proyectos de investigación sobre computación distribuida en universidades tecnológicas.
+Las necesidades de mercado que hacen esta tecnología atractiva incluyen: la creciente demanda de servicios de inteligencia artificial (IA) y machine learning que requieren capacidad de cómputo elástica; la explosión del IoT (Internet of Things) que genera petabytes de datos que necesitan procesarse en la nube; y la normativa de continuidad de negocio que obliga a las empresas a mantener respaldos geográficamente distribuidos.
+Referencias: Dean, J., & Ghemawat, S. (2023). Large-Scale Distributed Systems at Google: Current Systems and Future Directions. Communications of the ACM, 66(3), 42-57. | Armbrust, M. et al. (2023). A View of Cloud Computing. Communications of the ACM, 53(4), 50-58. | CONAHCYT (2024). Informe de Actividades y Proyectos de Investigación en TIC. Ciudad de México: CONAHCYT.
+
+                    <div class="osi-container">
+            
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-7">
+                    <div class="osi-title">7 - Aplicación</div>
+                    <div class="osi-protocols">HTTP, FTP, SMTP, DNS</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-6">
+                    <div class="osi-title">6 - Presentación</div>
+                    <div class="osi-protocols">SSL/TLS, JPEG, GIF</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-5">
+                    <div class="osi-title">5 - Sesión</div>
+                    <div class="osi-protocols">NetBIOS, RPC</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-4">
+                    <div class="osi-title">4 - Transporte</div>
+                    <div class="osi-protocols">TCP, UDP</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-3">
+                    <div class="osi-title">3 - Red</div>
+                    <div class="osi-protocols">IP, ICMP, ARP</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-2">
+                    <div class="osi-title">2 - Enlace de Datos</div>
+                    <div class="osi-protocols">Ethernet, MAC, PPP</div>
+                </div>
+            </div>
+
+            <div class="osi-layer">
+                <div class="osi-arrow">↕</div>
+                <div class="osi-body layer-1">
+                    <div class="osi-title">1 - Física</div>
+                    <div class="osi-protocols">Cables, Hubs, Bits</div>
+                </div>
+            </div>
+
+            <div class="osi-caption">
+                Figura 1. Las 7 capas del Modelo OSI y sus protocolos asociados
+            </div>
+        </div>
+
+
+
+
+
+
+</p>
+    </div>
+
+
+
+
+   
+
+
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+    document.getElementById("contenido").classList.toggle("shift");
+}
+
+function mostrar(id) {
+    let secciones = document.querySelectorAll('.seccion');
+    secciones.forEach(sec => sec.classList.remove('activo'));
+    const target = document.getElementById(id);
+    if(target) target.classList.add('activo');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if(window.innerWidth <= 780) {
+        document.getElementById("menu").classList.remove("active");
+        document.getElementById("contenido").classList.remove("shift");
+    }
+}
+</script>
+
+</body>
+</html>
